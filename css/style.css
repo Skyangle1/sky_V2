@@ -1,0 +1,814 @@
+/* riset dasar */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f3f3f3;
+    color: #1a1a1a;
+    overflow-y: auto;
+    min-height: 100vh;
+}
+
+/* 1. Efek Tekstur Kertas (Body Before) */
+body::before {
+    content: "";
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background-image: url('https://www.transparenttextures.com/patterns/p6-dark.png');
+    opacity: 0.4;
+    pointer-events: none;
+    z-index: 999;
+}
+
+/* Navigasi */
+.main-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center; /* Tambahkan agar sejajar vertikal */
+    padding: 2rem 4rem;
+    text-transform: uppercase;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 2rem;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #000;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    text-decoration: line-through /* Efek coret saat hover ala poster */
+}
+.btn-signal {
+    background: #000;
+    color: #fff;
+    padding: 0.5rem 1.5rem;
+    border-radius: 50px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+/* hero */
+.hero {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    height: 80vh;
+    align-items: center;
+    padding: 0 4rem;
+    position: relative;
+}
+
+/* Tipografi Utama */
+.main-title {
+    font-family: Impact, sans-serif;
+    font-size: clamp(5rem, 15vw, 10rem);
+    line-height: 0.85;
+    letter-spacing: -2px;
+    color: #000;
+    margin-bottom: 2rem;
+    filter: drop-shadow(4px 4px 0px rgba(0,0,0,0.05));
+}
+
+.description {
+    max-width: 400px;
+    margin-bottom: 2rem;
+    color: #555;
+    line-height: 1.6;
+}
+
+/* Button group - PERBAIKAN: Tambah titik (.) di awal nama class */
+.cta-group {
+    display: flex;
+    gap: 1rem;
+    margin-top: 2rem;
+}
+
+.btn-primary {
+    background: #000;
+    color: #fff;
+    padding: 1rem 2rem;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.btn-secondary {
+    border: 2px solid #000;
+    padding: 1rem 2rem;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: bold;
+    color: #000;
+}
+
+/* gambar karakter */
+.character-area {
+    position: relative;
+    display: flex;
+    justify-content: flex-end;
+    align-items: flex-end;
+    height: 50%;
+}
+
+.main-char {
+    height: 95%; /* Lebih besar sedikit agar dominan */
+    z-index: 2;
+    filter: grayscale(100%);
+    transition: 0.8s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+.main-char:hover {
+    filter: grayscale(0%);
+    transform: scale(1.02);
+}
+
+/* Teks Dekoratif di Belakang Karakter */
+.bg-text {
+    font-family: Impact, sans-serif;
+    -webkit-text-stroke: 1px rgba(0,0,0,0.1);
+    color: transparent;
+    font-size: 20vh;
+    position: absolute;
+    bottom: 20%;
+    right: -10%;
+    z-index: 1; /* Di belakang gambar tapi di atas background */
+    transform: rotate(-90deg);
+    pointer-events: none;
+    white-space: nowrap;
+}
+
+/* social link */
+.social-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px; /* Jarak antar baris link */
+    padding: 5px 10px;
+    background: rgba(255,255,255,0.5);
+    width: fit-content;
+    border-radius: 4px;
+    border: 1px solid #ddd;
+}
+
+.badge {
+    background: #ff4757;
+    color: white;
+    font-size: 10px;
+    padding: 2px 6px;
+    font-weight: bold;
+    border-radius: 3px;
+}
+
+.mini-icon {
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+}
+
+/* Side Dots */
+.side-dots {
+    position: fixed;
+    right: 40px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    z-index: 100;
+}
+
+.side-dots span {
+    width: 8px;
+    height: 8px;
+    background: #000;
+    border-radius: 50%;
+}
+
+/* identity style */
+.identity {
+    min-height: 100vh;
+    padding: 10rem 4rem;
+    border-top: 1px solid rgba(0,0,0,0.1);
+    background-color: #fff;
+}
+
+.identity-grid {
+    display: grid;
+    grid-template-columns: 1fr 2fr 0.5fr;
+    gap: 4rem;
+    align-items: start;
+}
+
+/* style metadata */
+.metadata {
+    border-left: 4px solid #000;
+    padding-left: 1.5rem;
+}
+
+.data-row {
+    margin-bottom: 2rem;
+}
+
+.label {
+    display: block;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    color: #888;
+    letter-spacing: 2px;
+}
+
+.value {
+    font-weight: bold;
+    font-size: 1.1rem;
+    text-transform: uppercase;
+}
+
+/* story style */
+.section-title {
+    font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+    font-size: 5rem;
+    margin-bottom: 2rem;
+    letter-spacing: -2px;
+}
+
+.story p {
+    font-size: 1.2rem;
+    line-height: 1.8;
+    margin-bottom: 1.8;
+    color: #333;
+}
+
+.quote {
+    font-style: italic;
+    font-family: serif;
+    font-size: 1.5rem;
+    border-top: 1px solid #000;
+    padding-top: 1rem;
+}
+
+/* side note */
+.side-note h3 {
+    font-size: 6rem;
+    font-weight: 900;
+    line-height: 1;
+    opacity: 0.1;
+}
+
+.side-note p {
+    transform: rotate(900deg) translateX(50px);
+    white-space: nowrap;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-size: 0.8rem;
+}
+
+/* Arsenal Section */
+.arsenal {
+    min-height: 100vh;
+    padding: 10rem 4rem;
+    background-color: #1a1a1a; /* Kita buat dark mode khusus bagian ini agar kontras! */
+    color: #fff;
+    position: relative;
+}
+
+.arsenal-header {
+    margin-bottom: 5rem;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    padding-bottom: 2rem;
+}
+
+.section-title-large {
+    font-family: 'Impact', sans-serif;
+    font-size: 8rem;
+    line-height: 1;
+    letter-spacing: -2px;
+}
+
+.subtitle {
+    text-transform: uppercase;
+    letter-spacing: 5px;
+    font-size: 0.8rem;
+    color: #888;
+}
+
+/* Skill Grid */
+.skill-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+}
+
+.cat-title {
+    font-size: 1.5rem;
+    margin-bottom: 2rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid #fff;
+    width: fit-content;
+    text-transform: uppercase;
+}
+
+.skill-list {
+    list-style: none;
+}
+
+.skill-list li {
+    display: flex;
+    justify-content: space-between;
+    padding: 1rem 0;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    font-size: 1.1rem;
+    transition: 0.3s;
+}
+
+.skill-list li:hover {
+    padding-left: 10px;
+    color: #ff4757; /* Warna aksen merah Makima */
+    border-bottom-color: #ff4757;
+}
+
+.level {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    background: rgba(255,255,255,0.1);
+    padding: 2px 8px;
+    border-radius: 2px;
+    color: #888;
+}
+
+/* Signal Section */
+.signal {
+    min-height: 80vh;
+    padding: 10rem 4rem 4rem 4rem;
+    background-color: #f3f3f3;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.signal-title {
+    font-family: 'Impact', sans-serif;
+    font-size: clamp(4rem, 10vw, 12rem);
+    line-height: 0.8;
+    letter-spacing: -5px;
+    margin-bottom: 2rem;
+}
+
+.contact-methods {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    margin-top: 5rem;
+    border-top: 2px solid #000;
+    padding-top: 2rem;
+}
+
+.value-link {
+    font-size: 2.5rem;
+    font-weight: 900;
+    color: #000;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.value-link:hover {
+    color: #ff4757; /* Aksen merah */
+    padding-left: 20px;
+}
+
+.social-grid-footer {
+    display: flex;
+    gap: 2rem;
+}
+
+.social-grid-footer a {
+    text-decoration: none;
+    color: #000;
+    font-weight: bold;
+    text-transform: uppercase;
+    border-bottom: 1px solid transparent;
+}
+
+.social-grid-footer a:hover {
+    border-bottom-color: #000;
+}
+
+/* Footer Bottom Detail */
+.footer-bottom {
+    margin-top: 10rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid rgba(0,0,0,0.1);
+    padding-top: 2rem;
+    font-size: 0.7rem;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.system-status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.blink-dot {
+    width: 8px;
+    height: 8px;
+    background-color: #2ecc71; /* Hijau Online */
+    border-radius: 50%;
+    animation: blink 1s infinite;
+}
+
+@keyframes blink {
+    0% { opacity: 1; }
+    50% { opacity: 0.3; }
+    100% { opacity: 1; }
+}
+
+/* LOADER SCREEN STYLING */
+#loader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #000;
+    z-index: 9999; /* Pastikan di paling atas */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #fff;
+    font-family: 'Courier New', Courier, monospace; /* Gaya coding */
+    transition: transform 0.8s cubic-bezier(0.85, 0, 0.15, 1);
+}
+
+.loader-content {
+    text-align: center;
+    width: 300px;
+}
+
+.loader-text {
+    font-size: 0.8rem;
+    letter-spacing: 4px;
+    margin-bottom: 15px;
+    font-weight: bold;
+}
+
+.loader-bar-container {
+    width: 100%;
+    height: 2px;
+    background: rgba(255, 255, 255, 0.1);
+    position: relative;
+    overflow: hidden;
+}
+
+.loader-bar {
+    width: 0%;
+    height: 100%;
+    background: #fff;
+    animation: progress 2s ease-in-out forwards;
+}
+
+.loader-status {
+    margin-top: 10px;
+    font-size: 0.6rem;
+    opacity: 0.5;
+}
+
+/* Animasi Progress Bar */
+@keyframes progress {
+    0% { width: 0%; }
+    50% { width: 70%; }
+    100% { width: 100%; }
+}
+
+/* Class untuk menghilangkan loader */
+.loader-hidden {
+    transform: translateY(-100%);
+}
+
+/* Project Section */
+.projects {
+    min-height: 100vh;
+    padding: 10rem 4rem;
+    background-color: #f3f3f3;
+}
+
+.projects-header {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 5rem;
+}
+
+.index {
+    font-weight: bold;
+    border: 1px solid #000;
+    padding: 2px 8px;
+    font-size: 0.8rem;
+}
+
+/* List Style */
+.project-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 3rem 0;
+    border-bottom: 1px solid rgba(0,0,0,0.1);
+    position: relative; /* Penting untuk posisi gambar */
+    transition: 0.3s;
+}
+
+.project-name {
+    font-family: 'Impact', sans-serif;
+    font-size: 4rem;
+    letter-spacing: -1px;
+    transition: 0.4s;
+}
+
+.project-cat {
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+    color: #888;
+}
+
+/* Efek Gambar Muncul Pas Hover */
+.project-preview-img {
+    position: absolute;
+    right: 20%;
+    top: 50%;
+    transform: translateY(-50%) scale(0.8);
+    width: 300px;
+    height: 200px;
+    object-fit: cover;
+    opacity: 0;
+    pointer-events: none;
+    transition: 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+    z-index: 5;
+    filter: grayscale(100%);
+}
+
+.project-item:hover .project-preview-img {
+    opacity: 1;
+    transform: translateY(-50%) scale(1) rotate(-5deg);
+}
+
+.project-item:hover .project-name {
+    padding-left: 20px;
+    color: #ff4757; /* Aksen merah Makima */
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* ============================================================
+   RESPONSIVE FIX (Tambahkan di baris paling akhir file CSS)
+   ============================================================ */
+
+/* Media Query untuk Smartphone */
+@media screen and (max-width: 768px) {
+    
+    /* 1. Mencegah konten meluber ke samping */
+    html, body {
+        overflow-x: hidden;
+        width: 100%;
+    }
+
+    /* 2. Header & Navigasi - Buat menumpuk rapi */
+    .main-header {
+        flex-direction: column;
+        padding: 15px;
+        height: auto;
+    }
+    
+    .nav-links {
+        justify-content: center;
+        margin-bottom: 10px;
+    }
+
+    /* 3. Hero Section - Sesuaikan teks dan gambar */
+    .hero {
+        flex-direction: column-reverse; /* Gambar di atas, teks di bawah */
+        padding: 120px 20px 40px 20px; /* Jarak atas buat loader/nav */
+        text-align: center;
+    }
+
+    .main-title {
+        font-size: 3rem; /* Kecilkan sedikit agar tidak pecah di layar HP */
+        line-height: 1.1;
+    }
+
+    .content-left, .character-area {
+        width: 100%;
+    }
+
+    .cta-group {
+        justify-content: center;
+        flex-direction: column; /* Tombol tumpuk vertikal */
+        width: 100%;
+    }
+
+    .btn-primary, .btn-secondary {
+        width: 100%; /* Tombol jadi lebar penuh agar mudah diklik */
+        text-align: center;
+    }
+
+    /* 4. Identity Section (About) - Paksa jadi 1 kolom */
+    .identity-grid {
+        display: flex;
+        flex-direction: column;
+        gap: 30px;
+    }
+
+    .side-note {
+        display: none; /* Sembunyikan dekorasi angka di mobile */
+    }
+
+    /* 5. Skill Section (Arsenal) - Paksa jadi 1 kolom */
+    .skill-grid {
+        grid-template-columns: 1fr !important; /* Paksa 1 kolom saja */
+        gap: 20px;
+    }
+
+    .skill-list li {
+        flex-direction: column; /* Nama skill dan level tumpuk vertikal */
+        align-items: flex-start;
+        padding: 10px 0;
+    }
+
+    /* Perbaikan List Project di Mobile */
+    .project-item {
+        flex-direction: column; /* Tumpuk ke bawah */
+        align-items: flex-start;
+        padding: 2rem 0;
+    }
+
+    .project-name {
+        font-size: 2.5rem !important; /* Biar gak kegedean di layar HP */
+        line-height: 1;
+    }
+
+    .project-preview-img {
+     /* Reset settingan desktop yang bikin gambar melayang */
+        position: relative; 
+        top: 0;
+        right: 0;
+        transform: none;
+    
+        /* Settingan tampilan baru di HP */
+        display: block;
+        width: 100%; /* Gambar selebar layar */
+        height: 200px;
+        object-fit: cover; /* Biar foto gak gepeng */
+        opacity: 1; /* Langsung munculin aja, jangan nunggu hover */
+        margin-top: 1.5rem;
+        filter: grayscale(0); /* Munculin warna aslinya di HP */
+    }
+
+    /* 7. Footer & Signal */
+    .contact-methods {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .social-grid-footer {
+        justify-content: center;
+    }
+}
+
+/* --- RESPONSIVE MOBILE OPTIMIZATION --- */
+@media screen and (max-width: 768px) {
+    /* 1. Reset Margin & Padding */
+    .main-header, .hero, .identity, .arsenal, .projects, .signal {
+        padding: 2rem 1.5rem !important;
+    }
+
+    /* 2. Navigasi Mobile */
+    .main-header {
+        flex-direction: column;
+        gap: 1rem;
+        text-align: center;
+    }
+    .nav-links {
+        gap: 1rem;
+        font-size: 0.8rem;
+    }
+
+    /* 3. Hero Section (Foto & Nama) */
+    .hero {
+        display: flex;
+        flex-direction: column;
+        height: auto;
+        padding-top: 4rem !important;
+    }
+    .main-title {
+        font-size: 4rem !important; /* Perkecil judul */
+        letter-spacing: -2px;
+        text-align: center;
+    }
+    .character-area {
+        width: 100%;
+        justify-content: center;
+        margin-top: 2rem;
+    }
+    .main-char {
+        height: 300px !important; /* Batasi tinggi foto di HP */
+    }
+    .bg-text {
+        display: none; /* Sembunyikan teks raksasa di belakang biar nggak ganggu */
+    }
+
+    /* 4. Identity Section (Grid jadi satu kolom) */
+    .identity-grid {
+        display: flex;
+        flex-direction: column;
+        gap: 2rem;
+    }
+    .section-title {
+        font-size: 3rem !important;
+    }
+
+    /* 5. Skill & Arsenal (Grid jadi satu kolom) */
+    .skill-grid {
+        grid-template-columns: 1fr !important;
+    }
+    .section-title-large {
+        font-size: 3.5rem !important;
+    }
+
+    /* 6. Projects */
+    .project-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+    }
+    .project-name {
+        font-size: 2rem !important;
+    }
+    .project-preview-img {
+        display: none; /* Sembunyikan preview gambar pas hover di HP karena gak ada kursor */
+    }
+
+    /* 7. Footer / Signal */
+    .contact-methods {
+        grid-template-columns: 1fr !important;
+        gap: 2rem;
+    }
+    .value-link {
+        font-size: 1.5rem !important;
+    }
+}
+
+/* --- TARUH DI PALING BAWAH FILE STYLE.CSS --- */
+@media screen and (max-width: 768px) {
+    /* Ini biar layarnya gak bisa digeser ke kanan-kiri (stabil) */
+    body {
+        overflow-x: hidden;
+    }
+
+    /* Memaksa semua section jadi satu kolom agar tidak tabrakan */
+    .hero, .identity, .projects, .arsenal, .signal {
+        padding: 3rem 1.5rem !important;
+        display: block !important; 
+    }
+
+    /* Memperkecil judul nama Erry Triranaya agar pas di layar HP */
+    .main-title {
+        font-size: 3.5rem !important;
+        line-height: 1;
+        margin-bottom: 20px;
+    }
+
+    /* Memperbaiki list project yang bertumpuk di screenshot kamu */
+    .project-item {
+        display: flex;
+        flex-direction: column; 
+        padding: 2rem 0;
+        border-bottom: 1px solid #ddd;
+    }
+
+    /* INI KUNCI AGAR FOTO MUNCUL DI HP: */
+    .project-preview-img {
+        display: block !important;
+        position: static !important; /* Biar dia gak melayang (absolute) */
+        width: 100%;
+        height: auto;
+        opacity: 1 !important; /* Paksa muncul tanpa hover */
+        margin-top: 15px;
+        filter: grayscale(0); /* Biar warnanya keluar */
+    }
+}
